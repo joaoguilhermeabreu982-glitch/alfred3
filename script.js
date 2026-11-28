@@ -4,7 +4,7 @@ const btnTv = document.getElementById('btn-tv');
 const btnLed = document.getElementById('btn-led');
 const btnConversar = document.getElementById('btn-conversar');
 const statusSistema = document.getElementById('status-sistema');
-const modeloAlfred = document.querySelector('model-viewer');
+const modeloAlfred = document.getElementById('modelo-alfred');
 const elementoRelogio = document.getElementById('relogio');
 const elementoData = document.getElementById('data');
 const avatarPanel = document.getElementById('avatar-painel');
@@ -17,6 +17,21 @@ const btnVentilador = document.getElementById('btn-ventilador');
 
 // ⚠️ SUA CHAVE DE API DO GEMINI (cole entre as aspas) ⚠️
 const chaveAPI = "";
+
+// ==========================================
+// AVISO DE ERRO NO MODELO 3D
+// ==========================================
+if (modeloAlfred) {
+    modeloAlfred.addEventListener('error', function(event) {
+        console.error('Erro ao carregar o modelo 3D:', event);
+        // Cria um aviso visual dentro da tela do avatar
+        avatarPanel.innerHTML = `<div style="color: #ff3333; text-align: center; padding: 20px;">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size: 30px; margin-bottom: 10px;"></i><br>
+            <b>Erro no Modelo 3D</b><br>
+            <span style="font-size: 12px; color: #e8e5df;">O arquivo AlfredMordomo.glb não pôde ser carregado. Verifique se o nome está correto e se o arquivo não é muito grande.</span>
+        </div>`;
+    });
+}
 
 // ==========================================
 // RELÓGIO E DATA
