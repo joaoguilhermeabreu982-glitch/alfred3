@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alfred</title>
 
+<!-- TESTE DE WEBGL ANTES DE CARREGAR O MODELO -->
+<script>
+  (function() {
+    try {
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+      if (gl) {
+        console.log('WebGL context test: OK');
+        const ext = gl.getExtension('WEBGL_lose_context');
+        if (ext) ext.loseContext();
+      } else {
+        console.error('WebGL context test: FAILED. O navegador está bloqueando o WebGL.');
+      }
+    } catch (e) {
+      console.error('WebGL context test: ERRO', e);
+    }
+  })();
+</script>
+
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -177,14 +196,11 @@ footer { text-align: center; color: #737b82; font-size: 11px; padding: 5px; }
 
     <div class="avatar" id="avatar-painel">
         <model-viewer
-            id="modelo-alfred"
             src="AlfredMordomo.glb"
             shadow-intensity="1"
             exposure="1"
             camera-orbit="0deg 75deg 160%"
-            alt="Modelo 3D do Alfred"
-            loading="eager"
-            reveal="auto">
+            alt="Modelo 3D do Alfred">
         </model-viewer>
     </div>
 
